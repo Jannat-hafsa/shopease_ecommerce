@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Order extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'items',
+        'total',
+        'status',
+    ];
+
+    // If you want to cast items to array automatically
+    protected $casts = [
+        'items' => 'array',
+    ];
+}
